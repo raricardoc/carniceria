@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- HERENCIA DE VISTA (igual que en biblioteca_extra): no hacemos un formulario
+         nuevo, tomamos el de contactos de Odoo y agregamos nuestros dos campos.
+         El xpath busca el campo "vat" (identificacion fiscal) y los pone despues. -->
+    <record id="view_carniceria_cliente_form_inherit" model="ir.ui.view">
+        <field name="name">carniceria.cliente.form.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="dni"/>
+                <field name="condicion_iva"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Accion: lo que abre el menu "Clientes" (los contactos de Odoo) -->
+    <record id="action_carniceria_cliente" model="ir.actions.act_window">
+        <field name="name">Clientes</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

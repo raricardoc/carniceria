@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pagina publica /carniceria/precios. "filas" viene del controller. -->
+    <template id="pagina_precios" name="Lista de precios">
+        <t t-call="web.layout">
+            <!-- Lo que se pone en "head" va dentro del <head> de la pagina: aca, el CSS -->
+            <t t-set="head">
+                <style>
+                    /* Caja central: ancho maximo y centrada */
+                    .precios {
+                        max-width: 800px;
+                        margin: 40px auto;
+                        padding: 0 16px;
+                        font-family: Arial, sans-serif;
+                    }
+                    .precios h1 { color: #a32020; }          /* titulo rojo */
+                    .precios table {
+                        width: 100%;
+                        border-collapse: collapse;           /* une los bordes de las celdas */
+                    }
+                    .precios th {
+                        background: #a32020;                 /* encabezado rojo, letra blanca */
+                        color: white;
+                    }
+                    .precios th, .precios td {
+                        padding: 10px;
+                        text-align: left;
+                        border-bottom: 1px solid #dddddd;    /* linea entre filas */
+                    }
+                </style>
+            </t>
+            <div class="precios">
+                <h1>Lista de precios</h1>
+                <table t-if="filas">
+                    <thead>
+                        <tr>
+                            <th>Descripción</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>IVA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- t-foreach repite la fila una vez por cada articulo -->
+                        <tr t-foreach="filas" t-as="fila">
+                            <td t-out="fila['descripcion']"/>
+                            <td t-out="fila['categoria']"/>
+                            <td>$ <t t-out="fila['precio']"/></td>
+                            <td t-out="fila['iva']"/>
+                        </tr>
+                    </tbody>
+                </table>
+                <p t-else="">No hay artículos publicados por ahora.</p>
+            </div>
+        </t>
+    </template>
+</odoo>

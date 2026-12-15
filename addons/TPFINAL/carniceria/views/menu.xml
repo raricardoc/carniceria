@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu principal: lo ve el Vendedor y, por herencia de grupos, los otros dos -->
+    <menuitem id="menu_carniceria_root" name="Carnicería" groups="group_vendedor"/>
+    <menuitem id="menu_carniceria_ventas" name="Ventas" parent="menu_carniceria_root"
+        action="action_carniceria_venta" sequence="10"/>
+    <menuitem id="menu_carniceria_articulos" name="Artículos" parent="menu_carniceria_root"
+        action="action_carniceria_articulo" sequence="20"/>
+    <menuitem id="menu_carniceria_clientes" name="Clientes" parent="menu_carniceria_root"
+        action="action_carniceria_cliente" sequence="30"/>
+</odoo>

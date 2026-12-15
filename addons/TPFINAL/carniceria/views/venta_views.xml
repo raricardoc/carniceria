@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Secuencia: el contador que da el numero de venta (00000001, 00000002...).
+         noupdate="1": al actualizar el modulo no se vuelve a tocar. -->
+    <data noupdate="1">
+        <record id="sequence_carniceria_venta" model="ir.sequence">
+            <field name="name">Número de venta de carnicería</field>
+            <field name="code">carniceria.venta</field>
+            <field name="padding">8</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+
+    <!-- Lista de ventas -->
+    <record id="view_carniceria_venta_list" model="ir.ui.view">
+        <field name="name">carniceria.venta.list</field>
+        <field name="model">carniceria.venta</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="numero_serie"/>
+                <field name="numero_venta"/>
+                <field name="fecha"/>
+                <field name="cliente_id"/>
+                <field name="total"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Formulario de una venta: cabecera arriba, lineas en el medio, total abajo -->
+    <record id="view_carniceria_venta_form" model="ir.ui.view">
+        <field name="name">carniceria.venta.form</field>
+        <field name="model">carniceria.venta</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="numero_serie"/>
+                            <field name="numero_venta"/>
+                        </group>
+                        <group>
+                            <field name="fecha"/>
+                            <!-- no_create: se elige un cliente existente, no se crea desde aca -->
+                            <field name="cliente_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <!-- editable="bottom": las lineas se cargan en la misma tabla -->
+                    <field name="linea_ids">
+                        <list editable="bottom">
+                            <field name="articulo_id" options="{'no_create': True}"/>
+                            <field name="cantidad"/>
+                            <field name="precio_unitario"/>
+                            <field name="subtotal"/>
+                        </list>
+                    </field>
+                    <group class="oe_subtotal_footer">
+                        <field name="total"/>
+                    </group>
+                </sheet>
+                <!-- Historial de cambios (viene de mail.thread) -->
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Accion: lo que abre el menu "Ventas" -->
+    <record id="action_carniceria_venta" model="ir.actions.act_window">
+        <field name="name">Ventas</field>
+        <field name="res_model">carniceria.venta</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

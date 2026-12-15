@@ -2,6 +2,8 @@
 services:
   web:
     image: odoo:18
+    # Odoo no busca modulos en subcarpetas: por eso se agrega TPFINAL aparte
+    command: odoo --addons-path=/mnt/extra-addons,/mnt/extra-addons/TPFINAL
     depends_on:
       - db
     ports:
